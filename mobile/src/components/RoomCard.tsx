@@ -13,15 +13,15 @@ export function RoomCard({ room, onPress }: Props) {
     <Pressable onPress={onPress}>
       <GlassCard className="mb-3">
         <View className="flex-row items-start gap-3">
-          <View className="h-12 w-12 items-center justify-center rounded-2xl bg-crimson-600/80">
-            <Hash color="#fff" size={22} />
+          <View className="h-12 w-12 items-center justify-center rounded-2xl bg-crimson-50">
+            <Hash color="#be123c" size={22} />
           </View>
           <View className="flex-1">
-            <Text className="text-lg font-bold text-white">{room.name}</Text>
-            <Text className="mt-1 text-sm leading-5 text-white/65">{room.description}</Text>
+            <Text className="text-lg font-bold text-slate-950">{room.name}</Text>
+            <Text className="mt-1 text-sm leading-5 text-slate-500">{room.description}</Text>
             <View className="mt-3 flex-row items-center gap-2">
-              <UsersRound color="#fecdd3" size={15} />
-              <Text className="text-xs font-semibold uppercase text-crimson-100">
+              <UsersRound color="#e11d48" size={15} />
+              <Text className="text-xs font-semibold uppercase text-crimson-600">
                 {room.member_count ?? 0} students active
               </Text>
             </View>
@@ -31,4 +31,3 @@ export function RoomCard({ room, onPress }: Props) {
     </Pressable>
   );
 }
-

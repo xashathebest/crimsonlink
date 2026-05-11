@@ -6,11 +6,13 @@ type Props = PropsWithChildren<ViewProps & { className?: string }>;
 
 export function GlassCard({ children, className = '', ...props }: Props) {
   return (
-    <View className={`overflow-hidden rounded-3xl border border-white/10 bg-white/10 ${className}`} {...props}>
-      <BlurView intensity={28} tint="dark" className="p-4">
+    <View
+      className={`overflow-hidden rounded-3xl border border-white bg-white/75 shadow-sm shadow-slate-200/80 ${className}`}
+      {...props}
+    >
+      <BlurView intensity={18} tint="light" className="p-4">
         {children}
       </BlurView>
     </View>
   );
 }
-

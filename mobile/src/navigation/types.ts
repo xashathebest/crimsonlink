@@ -7,8 +7,9 @@ export type RootStackParamList = {
 };
 
 export type MainTabParamList = {
+  Home: undefined;
   Rooms: undefined;
+  Chat: undefined;
   Explore: undefined;
   Profile: undefined;
 };
-

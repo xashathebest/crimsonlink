@@ -66,20 +66,23 @@ export function HomeScreen({ navigation }: Props) {
     <Screen scroll>
       <View className="mb-5 flex-row items-center justify-between">
         <View>
-          <Text className="text-sm font-semibold uppercase text-crimson-100">Live campus</Text>
-          <Text className="text-3xl font-black text-white">Rooms</Text>
+          <Text className="text-sm font-semibold uppercase text-crimson-600">Live campus</Text>
+          <Text className="text-3xl font-black text-slate-950">Rooms</Text>
+          <Text className="mt-1 text-sm text-slate-500">Find a warm corner for every class day.</Text>
         </View>
-        <View className="h-12 w-12 items-center justify-center rounded-2xl bg-white/10">
-          <MessageCircle color="#fff" size={23} />
+        <View className="h-12 w-12 items-center justify-center rounded-2xl bg-crimson-50">
+          <MessageCircle color="#be123c" size={23} />
         </View>
       </View>
 
       <GlassCard className="mb-5">
         <View className="flex-row items-center gap-3">
-          <Sparkles color="#fecdd3" size={22} />
+          <View className="h-11 w-11 items-center justify-center rounded-2xl bg-slate-100">
+            <Sparkles color="#e11d48" size={22} />
+          </View>
           <View className="flex-1">
-            <Text className="text-base font-bold text-white">AI campus pulse</Text>
-            <Text className="mt-1 text-sm text-white/65">Summaries, moderation, and room suggestions are API-ready.</Text>
+            <Text className="text-base font-bold text-slate-950">Campus pulse</Text>
+            <Text className="mt-1 text-sm leading-5 text-slate-500">Gentle summaries and room suggestions help you catch up without pressure.</Text>
           </View>
         </View>
       </GlassCard>
@@ -90,4 +93,3 @@ export function HomeScreen({ navigation }: Props) {
     </Screen>
   );
 }
-

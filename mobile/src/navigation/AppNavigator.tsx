@@ -1,12 +1,15 @@
 import { useEffect } from 'react';
 import { ActivityIndicator, View } from 'react-native';
-import { NavigationContainer, DarkTheme } from '@react-navigation/native';
+import { NavigationContainer, DefaultTheme } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
-import { Compass, MessageCircle, UserRound } from 'lucide-react-native';
+import { BlurView } from 'expo-blur';
+import { Compass, Home, MessageCircle, MessagesSquare, UserRound } from 'lucide-react-native';
 import { AuthScreen } from '@/features/auth/AuthScreen';
 import { ChatRoomScreen } from '@/features/chat/ChatRoomScreen';
-import { HomeScreen } from '@/features/chat/HomeScreen';
+import { DirectMessagesScreen } from '@/features/chat/DirectMessagesScreen';
+import { HomeScreen as RoomsScreen } from '@/features/chat/HomeScreen';
+import { HomeScreen } from '@/features/home/HomeScreen';
 import { ExploreScreen } from '@/features/explore/ExploreScreen';
 import { ProfileScreen } from '@/features/profile/ProfileScreen';
 import { useAuthStore } from '@/store/authStore';
@@ -21,18 +24,31 @@ function MainTabs() {
       screenOptions={{
         headerShown: false,
         tabBarStyle: {
-          backgroundColor: '#140208',
-          borderTopColor: 'rgba(255,255,255,0.08)',
+          position: 'absolute',
+          marginHorizontal: 16,
+          marginBottom: 12,
+          borderRadius: 24,
+          backgroundColor: 'rgba(255,255,255,0.78)',
+          borderTopWidth: 0,
+          borderColor: 'rgba(226,232,240,0.85)',
           height: 72,
           paddingBottom: 12,
           paddingTop: 10,
+          shadowColor: '#cbd5e1',
+          shadowOpacity: 0.45,
+          shadowRadius: 18,
+          shadowOffset: { width: 0, height: 8 },
+          elevation: 10,
         },
-        tabBarActiveTintColor: '#fb7185',
-        tabBarInactiveTintColor: 'rgba(255,255,255,0.45)',
+        tabBarBackground: () => <BlurView intensity={28} tint="light" className="flex-1 overflow-hidden rounded-3xl" />,
+        tabBarActiveTintColor: '#be123c',
+        tabBarInactiveTintColor: '#94a3b8',
         tabBarLabelStyle: { fontSize: 12, fontWeight: '700' },
       }}
     >
-      <Tabs.Screen name="Rooms" component={HomeScreen as never} options={{ tabBarIcon: ({ color }) => <MessageCircle color={color} size={21} /> }} />
+      <Tabs.Screen name="Home" component={HomeScreen} options={{ tabBarIcon: ({ color }) => <Home color={color} size={21} /> }} />
+      <Tabs.Screen name="Rooms" component={RoomsScreen as never} options={{ tabBarIcon: ({ color }) => <MessagesSquare color={color} size={21} /> }} />
+      <Tabs.Screen name="Chat" component={DirectMessagesScreen} options={{ tabBarIcon: ({ color }) => <MessageCircle color={color} size={21} /> }} />
       <Tabs.Screen name="Explore" component={ExploreScreen} options={{ tabBarIcon: ({ color }) => <Compass color={color} size={21} /> }} />
       <Tabs.Screen name="Profile" component={ProfileScreen} options={{ tabBarIcon: ({ color }) => <UserRound color={color} size={21} /> }} />
     </Tabs.Navigator>
@@ -48,14 +64,14 @@ export function AppNavigator() {
 
   if (loading) {
     return (
-      <View className="flex-1 items-center justify-center bg-black">
+      <View className="flex-1 items-center justify-center bg-white">
         <ActivityIndicator color="#e11d48" />
       </View>
     );
   }
 
   return (
-    <NavigationContainer theme={DarkTheme}>
+    <NavigationContainer theme={DefaultTheme}>
       <Stack.Navigator screenOptions={{ headerShown: false }}>
         {session ? (
           <>
@@ -69,4 +85,3 @@ export function AppNavigator() {
     </NavigationContainer>
   );
 }
-

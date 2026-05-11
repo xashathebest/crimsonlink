@@ -7,6 +7,7 @@ module.exports = {
         crimson: {
           50: '#fff1f3',
           100: '#ffe3e8',
+          200: '#fecdd3',
           400: '#fb4661',
           500: '#e11d48',
           600: '#be123c',
@@ -20,4 +21,3 @@ module.exports = {
   },
   plugins: [],
 };
-
