@@ -1,0 +1,141 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum RoomKind {
+  global
+  interest
+  department
+  community
+}
+
+enum ReportStatus {
+  open
+  reviewing
+  resolved
+  dismissed
+}
+
+model Profile {
+  id          String       @id @db.Uuid
+  username    String       @unique
+  displayName String?      @map("display_name")
+  avatarUrl   String?      @map("avatar_url")
+  bio         String?
+  course      String?
+  yearLevel   String?      @map("year_level")
+  department  String?
+  interests   String[]     @default([])
+  createdAt   DateTime     @default(now()) @map("created_at")
+  updatedAt   DateTime     @updatedAt @map("updated_at")
+  rooms       RoomMember[]
+  messages    Message[]
+
+  @@map("profiles")
+}
+
+model Community {
+  id          String     @id @default(uuid()) @db.Uuid
+  name        String
+  description String?
+  avatarUrl   String?    @map("avatar_url")
+  createdBy   String?    @map("created_by") @db.Uuid
+  createdAt   DateTime   @default(now()) @map("created_at")
+  rooms       ChatRoom[]
+
+  @@map("communities")
+}
+
+model ChatRoom {
+  id           String       @id @default(uuid()) @db.Uuid
+  communityId  String?      @map("community_id") @db.Uuid
+  name         String
+  description  String?
+  kind         RoomKind     @default(community)
+  crimsonScore Int          @default(0) @map("crimson_score")
+  createdBy    String?      @map("created_by") @db.Uuid
+  createdAt    DateTime     @default(now()) @map("created_at")
+  community    Community?   @relation(fields: [communityId], references: [id])
+  members      RoomMember[]
+  messages     Message[]
+
+  @@map("chat_rooms")
+}
+
+model RoomMember {
+  roomId   String   @map("room_id") @db.Uuid
+  userId   String   @map("user_id") @db.Uuid
+  role     String   @default("member")
+  joinedAt DateTime @default(now()) @map("joined_at")
+  room     ChatRoom @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  profile  Profile  @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([roomId, userId])
+  @@map("room_members")
+}
+
+model Message {
+  id              String     @id @default(uuid()) @db.Uuid
+  roomId          String     @map("room_id") @db.Uuid
+  userId          String     @map("user_id") @db.Uuid
+  body            String
+  replyToId       String?    @map("reply_to_id") @db.Uuid
+  moderationScore Float      @default(0) @map("moderation_score")
+  createdAt       DateTime   @default(now()) @map("created_at")
+  room            ChatRoom   @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  profile         Profile    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  reactions       Reaction[]
+
+  @@index([roomId, createdAt])
+  @@map("messages")
+}
+
+model Reaction {
+  id        String   @id @default(uuid()) @db.Uuid
+  messageId String   @map("message_id") @db.Uuid
+  userId    String   @map("user_id") @db.Uuid
+  emoji     String
+  createdAt DateTime @default(now()) @map("created_at")
+  message   Message  @relation(fields: [messageId], references: [id], onDelete: Cascade)
+
+  @@unique([messageId, userId, emoji])
+  @@map("reactions")
+}
+
+model Report {
+  id             String       @id @default(uuid()) @db.Uuid
+  reporterId     String       @map("reporter_id") @db.Uuid
+  reportedUserId String       @map("reported_user_id") @db.Uuid
+  messageId      String?      @map("message_id") @db.Uuid
+  reason         String
+  status         ReportStatus @default(open)
+  createdAt      DateTime     @default(now()) @map("created_at")
+
+  @@map("reports")
+}
+
+model Notification {
+  id        String   @id @default(uuid()) @db.Uuid
+  userId    String   @map("user_id") @db.Uuid
+  title     String
+  body      String
+  data      Json     @default("{}")
+  readAt    DateTime? @map("read_at")
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@map("notifications")
+}
+
+model Interest {
+  id        String   @id @default(uuid()) @db.Uuid
+  name      String   @unique
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@map("interests")
+}
+
